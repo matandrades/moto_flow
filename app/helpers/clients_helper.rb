@@ -26,4 +26,17 @@ module ClientsHelper
       phone
     end
   end
+
+  def name_initials(full_name)
+    return "" if full_name.blank?
+
+    parts = full_name.strip.split
+    if parts.length == 1
+
+      parts.first[0, 2].upcase
+    else
+
+      "#{parts.first[0]}#{parts.last[0]}".upcase
+    end
+  end
 end
