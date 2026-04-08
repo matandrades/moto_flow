@@ -1,0 +1,89 @@
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+  <div class="sm:flex sm:items-center sm:justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Detalhes do Cliente</h1>
+      <p class="text-sm text-gray-500 mt-1">Visualizando informações completas do cadastro.</p>
+    </div>
+
+    <div class="mt-4 flex flex-col sm:flex-row gap-3 sm:mt-0">
+      <%= link_to clients_path, class: "inline-flex items-center gap-3 justify-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500" do %>
+        <i class="fa-solid fa-arrow-left-long"></i>
+        Voltar para Lista
+      <% end %>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+
+    <div class="px-6 py-6 sm:px-8 border-b border-gray-100 bg-gray-50/50 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+      <div class="h-16 w-16 rounded-full bg-teal-100 flex items-center justify-center border-2 border-teal-200">
+        <span class="text-2xl font-bold text-teal-700 tracking-wider">
+          <%= name_initials(@client.name) %>
+        </span>
+      </div>
+      <div>
+        <h3 class="text-xl leading-6 font-bold text-gray-900"><%= @client.name %></h3>
+
+        <div class="mt-2 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-sm text-gray-500">
+          <span class="flex items-center gap-1.5">
+            <i class="fa-regular fa-calendar"></i>
+            Cadastrado em <%= @client.created_at.strftime("%d/%m/%Y às %H:%M") %>
+          </span>
+
+          <span class="hidden sm:inline text-gray-300">&bull;</span>
+
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate text-teal-500"></i>
+            Atualizado em <%= @client.updated_at.strftime("%d/%m/%Y às %H:%M") %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-6 py-6 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-8">
+
+        <div class="sm:col-span-1">
+          <div class="text-sm font-semibold text-gray-500 flex items-center gap-2 mb-1">
+            <i class="fa-solid fa-id-card text-teal-500"></i>
+            CPF / CNPJ
+          </div>
+          <div class="text-base text-gray-900 font-medium bg-gray-50 px-3 py-2 rounded-lg border border-gray-100 inline-block">
+            <%= format_cpf_cnpj(@client.cpf) %>
+          </div>
+        </div>
+
+        <div class="sm:col-span-1">
+          <div class="text-sm font-semibold text-gray-500 flex items-center gap-2 mb-1">
+            <i class="fa-solid fa-phone text-teal-500"></i>
+            Contato
+          </div>
+          <div class="text-base text-gray-900 font-medium bg-gray-50 px-3 py-2 rounded-lg border border-gray-100 inline-block">
+            <%= format_phone(@client.phone_number) %>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2 border-t border-gray-100 my-2"></div>
+
+        <div class="sm:col-span-2">
+          <div class="text-sm font-semibold text-gray-500 flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-location-dot text-teal-500"></i>
+            Endereço Completo
+          </div>
+          <div class="text-base text-gray-900 bg-gray-50 p-4 rounded-lg border border-gray-100">
+            <span class="block font-medium"><%= @client.address %>, <%= @client.house_number %></span>
+            <span class="block mt-1 text-sm text-gray-600">
+              <span class="font-semibold">CEP:</span> <%= @client.zip_code %>
+            </span>
+            <% if @client.reference_point.present? %>
+              <span class="block mt-1 text-sm text-gray-600">
+                <span class="font-semibold">Referência:</span> <%= @client.reference_point %>
+              </span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
